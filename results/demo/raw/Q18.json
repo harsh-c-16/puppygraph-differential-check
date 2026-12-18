@@ -1,0 +1,17 @@
+{
+ "id": "Q18",
+ "question": "How many car models depend on BOTH supplier s_100 and supplier s_300?",
+ "cypher": "MATCH (:Supplier {vertex_id: 's_100'})<-[:is_supplied_by]-(:Part)\n                  <-[:is_composed_of]-(:Feature)<-[:with_feature]-(m:CarModel)\n            WITH DISTINCT m\n            MATCH (:Supplier {vertex_id: 's_300'})<-[:is_supplied_by]-(:Part)\n                  <-[:is_composed_of]-(:Feature)<-[:with_feature]-(m)\n            RETURN count(DISTINCT m)",
+ "sql": "SELECT count(*) FROM (\n                SELECT m.vertex_id FROM \n    nodes_car_model m\n    JOIN with_feature   wf ON wf.src_node_id = m.vertex_id\n    JOIN nodes_feature  f  ON f.vertex_id    = wf.dst_node_id\n    JOIN is_composed_of co ON co.src_id      = f.vertex_id\n    JOIN nodes_part     p  ON p.vertex_id    = co.dst_id\n    JOIN is_supplied_by sb ON sb.src_id      = p.vertex_id\n    JOIN nodes_supplier s  ON s.vertex_id    = sb.dst_id\n WHERE s.vertex_id = 's_100'\n                INTERSECT\n                SELECT m.vertex_id FROM \n    nodes_car_model m\n    JOIN with_feature   wf ON wf.src_node_id = m.vertex_id\n    JOIN nodes_feature  f  ON f.vertex_id    = wf.dst_node_id\n    JOIN is_composed_of co ON co.src_id      = f.vertex_id\n    JOIN nodes_part     p  ON p.vertex_id    = co.dst_id\n    JOIN is_supplied_by sb ON sb.src_id      = p.vertex_id\n    JOIN nodes_supplier s  ON s.vertex_id    = sb.dst_id\n WHERE s.vertex_id = 's_300') t",
+ "sql_result": [
+  [
+   "0.0000"
+  ]
+ ],
+ "cypher_result": [
+  [
+   "0.0000"
+  ]
+ ],
+ "error": ""
+}

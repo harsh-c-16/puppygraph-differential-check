@@ -1,0 +1,9 @@
+{
+ "id": "Q08",
+ "question": "Full lineage: every (part, feature) path linking supplier s_20 to model m_103",
+ "cypher": "MATCH (s:Supplier {vertex_id: 's_20'})<-[:is_supplied_by]-(p:Part)\n                  <-[:is_composed_of]-(f:Feature)<-[:with_feature]-(m:CarModel {vertex_id: 'm_103'})\n            RETURN p.vertex_id, f.vertex_id",
+ "sql": "SELECT p.vertex_id, f.vertex_id FROM \n    nodes_car_model m\n    JOIN with_feature   wf ON wf.src_node_id = m.vertex_id\n    JOIN nodes_feature  f  ON f.vertex_id    = wf.dst_node_id\n    JOIN is_composed_of co ON co.src_id      = f.vertex_id\n    JOIN nodes_part     p  ON p.vertex_id    = co.dst_id\n    JOIN is_supplied_by sb ON sb.src_id      = p.vertex_id\n    JOIN nodes_supplier s  ON s.vertex_id    = sb.dst_id\n\n            WHERE s.vertex_id = 's_20' AND m.vertex_id = 'm_103'",
+ "sql_result": [],
+ "cypher_result": [],
+ "error": ""
+}

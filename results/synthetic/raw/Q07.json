@@ -1,0 +1,91 @@
+{
+ "id": "Q07",
+ "question": "Top 10 suppliers ranked by number of distinct car models they reach",
+ "cypher": "MATCH (m:CarModel)-[:with_feature]->(f:Feature)-[:is_composed_of]->(p:Part)-[:is_supplied_by]->(s:Supplier)\n            WITH s, count(DISTINCT m) AS models\n            RETURN s.vertex_id, models\n            ORDER BY models DESC, s.vertex_id ASC\n            LIMIT 10",
+ "sql": "SELECT s.vertex_id, count(DISTINCT m.vertex_id) AS models\n            FROM \n    nodes_car_model m\n    JOIN with_feature   wf ON wf.src_node_id = m.vertex_id\n    JOIN nodes_feature  f  ON f.vertex_id    = wf.dst_node_id\n    JOIN is_composed_of co ON co.src_id      = f.vertex_id\n    JOIN nodes_part     p  ON p.vertex_id    = co.dst_id\n    JOIN is_supplied_by sb ON sb.src_id      = p.vertex_id\n    JOIN nodes_supplier s  ON s.vertex_id    = sb.dst_id\n\n            GROUP BY s.vertex_id\n            ORDER BY models DESC, s.vertex_id COLLATE \"C\" ASC\n            LIMIT 10",
+ "sql_result": [
+  [
+   "s_1",
+   "300.0000"
+  ],
+  [
+   "s_10",
+   "300.0000"
+  ],
+  [
+   "s_2",
+   "300.0000"
+  ],
+  [
+   "s_3",
+   "300.0000"
+  ],
+  [
+   "s_4",
+   "300.0000"
+  ],
+  [
+   "s_5",
+   "300.0000"
+  ],
+  [
+   "s_6",
+   "300.0000"
+  ],
+  [
+   "s_7",
+   "300.0000"
+  ],
+  [
+   "s_8",
+   "300.0000"
+  ],
+  [
+   "s_9",
+   "300.0000"
+  ]
+ ],
+ "cypher_result": [
+  [
+   "s_1",
+   "300.0000"
+  ],
+  [
+   "s_10",
+   "300.0000"
+  ],
+  [
+   "s_2",
+   "300.0000"
+  ],
+  [
+   "s_3",
+   "300.0000"
+  ],
+  [
+   "s_4",
+   "300.0000"
+  ],
+  [
+   "s_5",
+   "300.0000"
+  ],
+  [
+   "s_6",
+   "300.0000"
+  ],
+  [
+   "s_7",
+   "300.0000"
+  ],
+  [
+   "s_8",
+   "300.0000"
+  ],
+  [
+   "s_9",
+   "300.0000"
+  ]
+ ],
+ "error": ""
+}

@@ -1,0 +1,19 @@
+{
+ "id": "Q09",
+ "question": "Shortest directed path length from model m_103 to supplier s_20 (max 6 hops)",
+ "cypher": "MATCH path = shortestPath(\n                (m:CarModel {vertex_id: 'm_103'})-[*..6]->(s:Supplier {vertex_id: 's_20'}))\n            RETURN length(path)",
+ "sql": "WITH RECURSIVE edges AS (\n                SELECT src_node_id AS a, dst_node_id AS b FROM with_feature\n                UNION ALL SELECT src_id, dst_id FROM is_composed_of\n                UNION ALL SELECT src_id, dst_id FROM is_supplied_by\n            ), walk(node, depth) AS (\n                SELECT 'm_103'::varchar, 0\n                UNION\n                SELECT e.b, w.depth + 1 FROM walk w JOIN edges e ON e.a = w.node\n                WHERE w.depth < 6\n            )\n            SELECT min(depth) FROM walk WHERE node = 's_20'",
+ "sql_result": [
+  [
+   "NULL"
+  ]
+ ],
+ "cypher_result": [],
+ "error": "",
+ "only_in_sql": [
+  [
+   "NULL"
+  ]
+ ],
+ "only_in_cypher": []
+}

@@ -1,0 +1,43 @@
+{
+ "id": "Q06",
+ "question": "Top 20 parts by number of distinct car models that use them",
+ "cypher": "MATCH (m:CarModel)-[:with_feature]->(:Feature)-[:is_composed_of]->(p:Part)\n            WITH p, count(DISTINCT m) AS models\n            RETURN p.vertex_id, models\n            ORDER BY models DESC, p.vertex_id ASC\n            LIMIT 20",
+ "sql": "SELECT p.vertex_id, count(DISTINCT m.vertex_id) AS models\n            FROM \n    nodes_car_model m\n    JOIN with_feature   wf ON wf.src_node_id = m.vertex_id\n    JOIN nodes_feature  f  ON f.vertex_id    = wf.dst_node_id\n    JOIN is_composed_of co ON co.src_id      = f.vertex_id\n    JOIN nodes_part     p  ON p.vertex_id    = co.dst_id\n\n            GROUP BY p.vertex_id\n            ORDER BY models DESC, p.vertex_id COLLATE \"C\" ASC\n            LIMIT 20",
+ "sql_result": [
+  [
+   "p_21",
+   "9.0000"
+  ],
+  [
+   "p_22",
+   "8.0000"
+  ],
+  [
+   "p_23",
+   "7.0000"
+  ],
+  [
+   "p_24",
+   "8.0000"
+  ]
+ ],
+ "cypher_result": [
+  [
+   "p_21",
+   "9.0000"
+  ],
+  [
+   "p_22",
+   "8.0000"
+  ],
+  [
+   "p_23",
+   "7.0000"
+  ],
+  [
+   "p_24",
+   "8.0000"
+  ]
+ ],
+ "error": ""
+}

@@ -1,0 +1,21 @@
+{
+ "id": "Q13",
+ "question": "From s_300, distinct parts, features and models reached at hop 1, 2 and 3 (complete paths only)",
+ "cypher": "MATCH (s:Supplier {vertex_id: 's_300'})<-[:is_supplied_by]-(p:Part)\n                  <-[:is_composed_of]-(f:Feature)<-[:with_feature]-(m:CarModel)\n            RETURN count(DISTINCT p), count(DISTINCT f), count(DISTINCT m)",
+ "sql": "SELECT count(DISTINCT p.vertex_id), count(DISTINCT f.vertex_id),\n                   count(DISTINCT m.vertex_id)\n            FROM \n    nodes_car_model m\n    JOIN with_feature   wf ON wf.src_node_id = m.vertex_id\n    JOIN nodes_feature  f  ON f.vertex_id    = wf.dst_node_id\n    JOIN is_composed_of co ON co.src_id      = f.vertex_id\n    JOIN nodes_part     p  ON p.vertex_id    = co.dst_id\n    JOIN is_supplied_by sb ON sb.src_id      = p.vertex_id\n    JOIN nodes_supplier s  ON s.vertex_id    = sb.dst_id\n WHERE s.vertex_id = 's_300'",
+ "sql_result": [
+  [
+   "0.0000",
+   "0.0000",
+   "0.0000"
+  ]
+ ],
+ "cypher_result": [
+  [
+   "0.0000",
+   "0.0000",
+   "0.0000"
+  ]
+ ],
+ "error": ""
+}

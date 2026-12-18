@@ -1,0 +1,19 @@
+{
+ "id": "Q20",
+ "question": "Sum and count of prices over the distinct parts used by 2026 car models",
+ "cypher": "MATCH (m:CarModel)-[:with_feature]->(:Feature)-[:is_composed_of]->(p:Part)\n            WHERE m.year = 2026\n            WITH DISTINCT p\n            RETURN sum(p.price), count(p)",
+ "sql": "SELECT sum(price), count(*) FROM nodes_part\n            WHERE vertex_id IN (\n                SELECT p.vertex_id FROM \n    nodes_car_model m\n    JOIN with_feature   wf ON wf.src_node_id = m.vertex_id\n    JOIN nodes_feature  f  ON f.vertex_id    = wf.dst_node_id\n    JOIN is_composed_of co ON co.src_id      = f.vertex_id\n    JOIN nodes_part     p  ON p.vertex_id    = co.dst_id\n WHERE m.year = 2026)",
+ "sql_result": [
+  [
+   "NULL",
+   "0.0000"
+  ]
+ ],
+ "cypher_result": [
+  [
+   "NULL",
+   "0.0000"
+  ]
+ ],
+ "error": ""
+}

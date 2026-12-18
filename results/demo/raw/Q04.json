@@ -1,0 +1,71 @@
+{
+ "id": "Q04",
+ "question": "Which features use at least one single-supplier part?",
+ "cypher": "MATCH (p:Part)-[:is_supplied_by]->(:Supplier)\n            WITH p, count(*) AS n\n            WHERE n = 1\n            MATCH (f:Feature)-[:is_composed_of]->(p)\n            RETURN DISTINCT f.vertex_id",
+ "sql": "WITH single AS (\n                SELECT p.vertex_id FROM \n    nodes_part p\n    JOIN is_supplied_by sb ON sb.src_id   = p.vertex_id\n    JOIN nodes_supplier s  ON s.vertex_id = sb.dst_id\n\n                GROUP BY p.vertex_id HAVING count(*) = 1)\n            SELECT DISTINCT f.vertex_id\n            FROM single\n            JOIN is_composed_of co ON co.dst_id = single.vertex_id\n            JOIN nodes_feature f   ON f.vertex_id = co.src_id",
+ "sql_result": [
+  [
+   "f_11"
+  ],
+  [
+   "f_12"
+  ],
+  [
+   "f_13"
+  ],
+  [
+   "f_14"
+  ],
+  [
+   "f_15"
+  ],
+  [
+   "f_16"
+  ],
+  [
+   "f_17"
+  ],
+  [
+   "f_18"
+  ],
+  [
+   "f_19"
+  ],
+  [
+   "f_20"
+  ]
+ ],
+ "cypher_result": [
+  [
+   "f_11"
+  ],
+  [
+   "f_12"
+  ],
+  [
+   "f_13"
+  ],
+  [
+   "f_14"
+  ],
+  [
+   "f_15"
+  ],
+  [
+   "f_16"
+  ],
+  [
+   "f_17"
+  ],
+  [
+   "f_18"
+  ],
+  [
+   "f_19"
+  ],
+  [
+   "f_20"
+  ]
+ ],
+ "error": ""
+}

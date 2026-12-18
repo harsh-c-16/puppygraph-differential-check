@@ -1,0 +1,17 @@
+{
+ "id": "Q05",
+ "question": "How many car models depend on at least one single-supplier part?",
+ "cypher": "MATCH (p:Part)-[:is_supplied_by]->(:Supplier)\n            WITH p, count(*) AS n\n            WHERE n = 1\n            MATCH (m:CarModel)-[:with_feature]->(:Feature)-[:is_composed_of]->(p)\n            RETURN count(DISTINCT m)",
+ "sql": "WITH single AS (\n                SELECT p.vertex_id FROM \n    nodes_part p\n    JOIN is_supplied_by sb ON sb.src_id   = p.vertex_id\n    JOIN nodes_supplier s  ON s.vertex_id = sb.dst_id\n\n                GROUP BY p.vertex_id HAVING count(*) = 1)\n            SELECT count(DISTINCT m.vertex_id)\n            FROM \n    nodes_car_model m\n    JOIN with_feature   wf ON wf.src_node_id = m.vertex_id\n    JOIN nodes_feature  f  ON f.vertex_id    = wf.dst_node_id\n    JOIN is_composed_of co ON co.src_id      = f.vertex_id\n    JOIN nodes_part     p  ON p.vertex_id    = co.dst_id\n\n            JOIN single ON single.vertex_id = p.vertex_id",
+ "sql_result": [
+  [
+   "10.0000"
+  ]
+ ],
+ "cypher_result": [
+  [
+   "10.0000"
+  ]
+ ],
+ "error": ""
+}

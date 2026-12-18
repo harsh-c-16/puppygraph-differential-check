@@ -1,0 +1,109 @@
+{
+  "probes": [
+    {
+      "probe": "unknown vertex label",
+      "cypher": "MATCH (v:Vendor) RETURN count(v)",
+      "outcome": "returned rows",
+      "rows": [
+        [
+          0
+        ]
+      ],
+      "warnings": [
+        {
+          "gql_status": "01N42",
+          "description": "Query references non-existing vertex label \"Vendor\"; matching that label will return no results."
+        }
+      ]
+    },
+    {
+      "probe": "unknown relationship type",
+      "cypher": "MATCH (p:Part)-[:supplied_from]->(s:Supplier) RETURN count(*)",
+      "outcome": "returned rows",
+      "rows": [
+        [
+          0
+        ]
+      ],
+      "warnings": [
+        {
+          "gql_status": "01N42",
+          "description": "Query references non-existing edge label \"supplied_from\"; matching that label will return no results."
+        }
+      ]
+    },
+    {
+      "probe": "wrong edge direction (schema says Part -> Supplier)",
+      "cypher": "MATCH (s:Supplier)-[:is_supplied_by]->(p:Part) RETURN count(*)",
+      "outcome": "returned rows",
+      "rows": [
+        [
+          0
+        ]
+      ],
+      "warnings": [
+        {
+          "gql_status": "01N42",
+          "description": "Relationship type \"is_supplied_by\" points the other way, so (s:Supplier)-[:is_supplied_by]->(p:Part) returns no results. Reverse the arrow: (s:Supplier)<-[:is_supplied_by]-(p:Part). The schema defines it as (:Part)-[:is_supplied_by]->(:Supplier)."
+        }
+      ]
+    },
+    {
+      "probe": "unknown property in RETURN",
+      "cypher": "MATCH (p:Part) RETURN p.cost LIMIT 1",
+      "outcome": "returned rows",
+      "rows": [
+        [
+          null
+        ]
+      ],
+      "warnings": [
+        {
+          "gql_status": "01N42",
+          "description": "Property \"cost\" is not defined on vertex label \"Part\", so it evaluates to null. Properties defined on \"Part\": date, name, number, price, vertex_id."
+        }
+      ]
+    },
+    {
+      "probe": "unknown property in WHERE",
+      "cypher": "MATCH (p:Part) WHERE p.cost > 100 RETURN count(p)",
+      "outcome": "returned rows",
+      "rows": [
+        [
+          0
+        ]
+      ],
+      "warnings": [
+        {
+          "gql_status": "01N42",
+          "description": "Property \"cost\" is not defined on vertex label \"Part\", so it evaluates to null. Properties defined on \"Part\": date, name, number, price, vertex_id."
+        }
+      ]
+    },
+    {
+      "probe": "real relationship between wrong labels (CarModel is never supplied)",
+      "cypher": "MATCH (m:CarModel)-[:is_supplied_by]->(s:Supplier) RETURN count(*)",
+      "outcome": "returned rows",
+      "rows": [
+        [
+          0
+        ]
+      ],
+      "warnings": [
+        {
+          "gql_status": "01N42",
+          "description": "Relationship type \"is_supplied_by\" does not connect (m:CarModel)-[:is_supplied_by]->(s:Supplier), so this pattern returns no results. The schema defines it as (:Part)-[:is_supplied_by]->(:Supplier)."
+        }
+      ]
+    }
+  ],
+  "sql_contrast": {
+    "sql": "SELECT count(*) FROM nodes_car_model m\n    JOIN nodes_part p ON p.price = m.number",
+    "rows": [
+      [
+        25032
+      ]
+    ],
+    "note": "Accepted by Postgres without any warning."
+  }
+}

@@ -1,0 +1,41 @@
+# Based on puppygraph-getting-started/use-case-demos/supply-chain-demo/docker-compose.yaml.
+# Changes: DATASET picks which CSV folder Postgres loads (demo or synthetic),
+# and puppygraph uses the current 1.x image (the old :stable 0.x image returns HTTP 410).
+services:
+  postgres:
+    image: postgres:15
+    container_name: supply_chain_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: supply_chain_db
+    volumes:
+      - ./data/${DATASET:-demo}:/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - puppy-postgres
+
+  puppygraph:
+    image: puppygraph/puppygraph:latest
+    container_name: puppygraph
+    environment:
+      - PUPPYGRAPH_USERNAME=puppygraph
+      - PUPPYGRAPH_PASSWORD=puppygraph123
+    # The 1.x image refuses to start its data-access engine below 65536 open files.
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    ports:
+      - "8081:8081"
+      - "8182:8182"
+      - "7687:7687"
+    depends_on:
+      - postgres
+    networks:
+      - puppy-postgres
+
+networks:
+  puppy-postgres:

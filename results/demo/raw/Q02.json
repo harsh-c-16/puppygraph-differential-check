@@ -1,0 +1,17 @@
+{
+ "id": "Q02",
+ "question": "How many supplier->model paths start at s_300? (path count, no dedup)",
+ "cypher": "MATCH (s:Supplier {vertex_id: 's_300'})<-[:is_supplied_by]-(:Part)\n                  <-[:is_composed_of]-(:Feature)<-[:with_feature]-(:CarModel)\n            RETURN count(*)",
+ "sql": "SELECT count(*) FROM \n    nodes_car_model m\n    JOIN with_feature   wf ON wf.src_node_id = m.vertex_id\n    JOIN nodes_feature  f  ON f.vertex_id    = wf.dst_node_id\n    JOIN is_composed_of co ON co.src_id      = f.vertex_id\n    JOIN nodes_part     p  ON p.vertex_id    = co.dst_id\n    JOIN is_supplied_by sb ON sb.src_id      = p.vertex_id\n    JOIN nodes_supplier s  ON s.vertex_id    = sb.dst_id\n WHERE s.vertex_id = 's_300'",
+ "sql_result": [
+  [
+   "0.0000"
+  ]
+ ],
+ "cypher_result": [
+  [
+   "0.0000"
+  ]
+ ],
+ "error": ""
+}

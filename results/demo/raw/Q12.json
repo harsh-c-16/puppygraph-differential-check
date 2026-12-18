@@ -1,0 +1,17 @@
+{
+ "id": "Q12",
+ "question": "Average part price over all model->feature->part paths of m_1 (NULL prices ignored)",
+ "cypher": "MATCH (m:CarModel {vertex_id: 'm_1'})-[:with_feature]->(:Feature)\n                  -[:is_composed_of]->(p:Part)\n            RETURN avg(p.price)",
+ "sql": "SELECT avg(p.price) FROM \n    nodes_car_model m\n    JOIN with_feature   wf ON wf.src_node_id = m.vertex_id\n    JOIN nodes_feature  f  ON f.vertex_id    = wf.dst_node_id\n    JOIN is_composed_of co ON co.src_id      = f.vertex_id\n    JOIN nodes_part     p  ON p.vertex_id    = co.dst_id\n WHERE m.vertex_id = 'm_1'",
+ "sql_result": [
+  [
+   "550.0000"
+  ]
+ ],
+ "cypher_result": [
+  [
+   "550.0000"
+  ]
+ ],
+ "error": ""
+}

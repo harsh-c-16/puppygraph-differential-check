@@ -1,0 +1,51 @@
+{
+ "id": "Q17",
+ "question": "Distinct parts used per engine type (including models with NULL engine type)",
+ "cypher": "MATCH (m:CarModel)-[:with_feature]->(:Feature)-[:is_composed_of]->(p:Part)\n            RETURN m.engine_type, count(DISTINCT p)",
+ "sql": "SELECT m.engine_type, count(DISTINCT p.vertex_id) FROM \n    nodes_car_model m\n    JOIN with_feature   wf ON wf.src_node_id = m.vertex_id\n    JOIN nodes_feature  f  ON f.vertex_id    = wf.dst_node_id\n    JOIN is_composed_of co ON co.src_id      = f.vertex_id\n    JOIN nodes_part     p  ON p.vertex_id    = co.dst_id\n\n            GROUP BY m.engine_type",
+ "sql_result": [
+  [
+   "Diesel",
+   "11316.0000"
+  ],
+  [
+   "Electric",
+   "10420.0000"
+  ],
+  [
+   "Gasoline",
+   "11870.0000"
+  ],
+  [
+   "Hybrid",
+   "9846.0000"
+  ],
+  [
+   "NULL",
+   "1780.0000"
+  ]
+ ],
+ "cypher_result": [
+  [
+   "Diesel",
+   "11316.0000"
+  ],
+  [
+   "Electric",
+   "10420.0000"
+  ],
+  [
+   "Gasoline",
+   "11870.0000"
+  ],
+  [
+   "Hybrid",
+   "9846.0000"
+  ],
+  [
+   "NULL",
+   "1780.0000"
+  ]
+ ],
+ "error": ""
+}

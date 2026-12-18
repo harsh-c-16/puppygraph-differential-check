@@ -1,0 +1,17 @@
+{
+ "id": "Q15",
+ "question": "How many parts are not used by any feature? (anti-join)",
+ "cypher": "MATCH (p:Part)\n            OPTIONAL MATCH (f:Feature)-[:is_composed_of]->(p)\n            WITH p, count(f) AS n\n            WHERE n = 0\n            RETURN count(p)",
+ "sql": "SELECT count(*) FROM nodes_part p\n            WHERE NOT EXISTS (\n                SELECT 1 FROM is_composed_of co\n                JOIN nodes_feature f ON f.vertex_id = co.src_id\n                WHERE co.dst_id = p.vertex_id)",
+ "sql_result": [
+  [
+   "4.0000"
+  ]
+ ],
+ "cypher_result": [
+  [
+   "4.0000"
+  ]
+ ],
+ "error": ""
+}

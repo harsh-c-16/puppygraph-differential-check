@@ -1,0 +1,17 @@
+{
+ "id": "Q16",
+ "question": "How many distinct parts with a NULL price does model m_1 use?",
+ "cypher": "MATCH (m:CarModel {vertex_id: 'm_1'})-[:with_feature]->(:Feature)\n                  -[:is_composed_of]->(p:Part)\n            WHERE p.price IS NULL\n            RETURN count(DISTINCT p)",
+ "sql": "SELECT count(DISTINCT p.vertex_id) FROM \n    nodes_car_model m\n    JOIN with_feature   wf ON wf.src_node_id = m.vertex_id\n    JOIN nodes_feature  f  ON f.vertex_id    = wf.dst_node_id\n    JOIN is_composed_of co ON co.src_id      = f.vertex_id\n    JOIN nodes_part     p  ON p.vertex_id    = co.dst_id\n\n            WHERE m.vertex_id = 'm_1' AND p.price IS NULL",
+ "sql_result": [
+  [
+   "0.0000"
+  ]
+ ],
+ "cypher_result": [
+  [
+   "0.0000"
+  ]
+ ],
+ "error": ""
+}
